@@ -1,3 +1,4 @@
+import "dotenv/config";
 import Busboy from "busboy";
 import cors from "cors";
 import express from "express";
