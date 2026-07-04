@@ -79,15 +79,41 @@ http://localhost:3000
 
 ## Despliegue rápido en Vercel
 
-1. Sube este proyecto a GitHub como otro repositorio, por ejemplo `mininter-arquitectura-app-new-version`.
-2. Entra a Vercel.
-3. Importa el repositorio de la app.
-4. Agrega las variables de entorno:
+Para archivos grandes, Vercel debe funcionar como frontend. Las subidas y descargas pesadas deben ir al backend de Render para evitar el limite de payload de Vercel Functions.
+
+1. Despliega primero el backend en Render desde este mismo repo usando `backend` como Root Directory.
+2. En Render configura:
+   - Build Command: `npm install`
+   - Start Command: `npm start`
    - `GITHUB_TOKEN`
-   - `GITHUB_OWNER`
-   - `GITHUB_REPO`
-   - `GITHUB_BRANCH`
+   - `GITHUB_OWNER=BrianJY-14`
+   - `GITHUB_REPO=mininter-arquitectura-empresarial-new-version`
+   - `GITHUB_BRANCH=main`
+   - `MAX_UPLOAD_MB=95`
+   - `CORS_ORIGIN=https://tu-frontend.vercel.app`
+3. Entra a Vercel e importa este repo para el frontend.
+4. En Vercel configura:
+   - `NEXT_PUBLIC_API_BASE_URL=https://tu-backend.onrender.com`
 5. Deploy.
+
+En local, si `NEXT_PUBLIC_API_BASE_URL` queda vacio, la app usa las API routes internas de Next.js.
+
+## Backend Render
+
+La carpeta `backend/` contiene un servicio Express compatible con Render. Expone los mismos endpoints que la app consume:
+
+```text
+GET  /health
+GET  /api/github/list
+GET  /api/github/catalog
+GET  /api/github/search
+GET  /api/github/history
+GET  /api/github/file
+GET  /api/github/download
+POST /api/github/upload
+```
+
+Las descargas se sirven por streaming desde GitHub hacia el navegador. Las subidas aceptan `multipart/form-data` y luego actualizan el repositorio documental en GitHub.
 
 ## Estructura esperada del repositorio documental
 

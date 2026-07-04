@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: mininter-arquitectura-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: GITHUB_OWNER
+        value: BrianJY-14
+      - key: GITHUB_REPO
+        value: mininter-arquitectura-empresarial-new-version
+      - key: GITHUB_BRANCH
+        value: main
+      - key: MAX_UPLOAD_MB
+        value: "95"
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false

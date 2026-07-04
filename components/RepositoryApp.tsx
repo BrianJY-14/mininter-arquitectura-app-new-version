@@ -2,6 +2,7 @@
 
 import { ChangeEvent, FormEvent, useEffect, useMemo, useState } from "react";
 import FilePreview from "@/components/FilePreview";
+import { apiUrl } from "@/lib/api";
 import { formatBytes, getExtension, getPreviewKind } from "@/lib/fileTypes";
 import { REPOSITORY_SECTIONS } from "@/lib/phases";
 import type { GitHubContentItem, SearchResult } from "@/types/github";
@@ -53,7 +54,7 @@ export default function RepositoryApp() {
     setError("");
     setSelectedItem(null);
     try {
-      const response = await fetch(`/api/github/list?path=${encodeURIComponent(path)}`);
+      const response = await fetch(apiUrl("/api/github/list", { path }));
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "No se pudo listar el repositorio.");
       setItems(data.items || []);
@@ -82,7 +83,7 @@ export default function RepositoryApp() {
     setSearchResults([]);
 
     try {
-      const response = await fetch(`/api/github/search?q=${encodeURIComponent(q)}`);
+      const response = await fetch(apiUrl("/api/github/search", { q }));
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "No se pudo buscar.");
       setSearchResults(data.results || []);
@@ -112,7 +113,7 @@ export default function RepositoryApp() {
       const formData = new FormData();
       formData.append("file", file);
       formData.append("path", currentPath);
-      const response = await fetch("/api/github/upload", {
+      const response = await fetch(apiUrl("/api/github/upload"), {
         method: "POST",
         body: formData
       });
@@ -364,7 +365,7 @@ export default function RepositoryApp() {
                             <td className="px-5 py-4">
                               {item.type === "file" ? (
                                 <a
-                                  href={`/api/github/download?path=${encodeURIComponent(item.path)}`}
+                                  href={apiUrl("/api/github/download", { path: item.path })}
                                   className="font-semibold text-mininter-700 hover:underline"
                                 >
                                   Descargar

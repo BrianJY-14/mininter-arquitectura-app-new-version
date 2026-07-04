@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { apiUrl } from "@/lib/api";
 
 export default function BpmnPreview({ path, fileUrl }: { path: string; fileUrl?: string }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -24,7 +25,7 @@ export default function BpmnPreview({ path, fileUrl }: { path: string; fileUrl?:
           containerRef.current.innerHTML = "";
         }
 
-        const fileResponse = await fetch(fileUrl || `/api/github/file?path=${encodeURIComponent(path)}`, { cache: "no-store" });
+        const fileResponse = await fetch(fileUrl || apiUrl("/api/github/file", { path }), { cache: "no-store" });
 
         if (!fileResponse.ok) {
           throw new Error(await fileResponse.text());

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import ArchimatePreview from "@/components/ArchimatePreview";
 import BpmnPreview from "@/components/BpmnPreview";
+import { apiUrl } from "@/lib/api";
 import { getExtension, getPreviewKind } from "@/lib/fileTypes";
 import type { GitHubContentItem, GitHubFileVersion } from "@/types/github";
 
@@ -21,9 +22,9 @@ export default function FilePreview({ item }: Props) {
   const previewKind = useMemo(() => (item ? getPreviewKind(item.name) : "download-only"), [item]);
   const selectedVersion = versions.find((version) => version.id === selectedVersionSha);
   const activePath = selectedVersion?.path || item?.path || "";
-  const versionParam = selectedVersion?.ref ? `&ref=${encodeURIComponent(selectedVersion.ref)}` : "";
-  const fileUrl = item ? `/api/github/file?path=${encodeURIComponent(activePath)}${versionParam}` : "";
-  const downloadUrl = item ? `/api/github/download?path=${encodeURIComponent(activePath)}${versionParam}` : "";
+  const versionRef = selectedVersion?.ref || null;
+  const fileUrl = item ? apiUrl("/api/github/file", { path: activePath, ref: versionRef }) : "";
+  const downloadUrl = item ? apiUrl("/api/github/download", { path: activePath, ref: versionRef }) : "";
 
   useEffect(() => {
     let active = true;
@@ -34,7 +35,7 @@ export default function FilePreview({ item }: Props) {
     if (!item) return;
 
     setVersionsLoading(true);
-    fetch(`/api/github/history?path=${encodeURIComponent(item.path)}`)
+    fetch(apiUrl("/api/github/history", { path: item.path }))
       .then(async (response) => {
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || "No se pudo cargar el historial.");
