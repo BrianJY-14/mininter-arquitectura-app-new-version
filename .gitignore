@@ -1,0 +1,17 @@
+node_modules
+.next
+out
+.vercel
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.codex-dev*.log
+.codex*.log
+.codex*.err
+document-repository-ready
+mininter-arquitectura-empresarial-ready.zip
+.DS_Store

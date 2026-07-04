@@ -1,0 +1,16 @@
+[
+  {
+    "id": "B-ROAD-001",
+    "name": "Architecture Roadmap de Negocio",
+    "type": "Documento",
+    "admPhase": "Fase B",
+    "domain": "Negocio",
+    "version": "v0.1",
+    "status": "Borrador",
+    "owner": "Equipo AE",
+    "source": "Trabajo final",
+    "relation": "Informe ejecutivo",
+    "updatedAt": "2026-07-03",
+    "path": "04_Architecture_Landscape/B3_Architecture_Roadmap_v0_MININTER.docx"
+  }
+]
