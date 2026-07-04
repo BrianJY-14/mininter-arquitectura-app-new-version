@@ -9,7 +9,7 @@ mininter-arquitectura-empresarial-new-version
 La aplicación web `mininter-arquitectura-app-new-version` debe apuntar a este repositorio con:
 
 ```env
-GITHUB_OWNER=BrianY-14
+GITHUB_OWNER=BrianJY-14
 GITHUB_REPO=mininter-arquitectura-empresarial-new-version
 GITHUB_BRANCH=main
 ```

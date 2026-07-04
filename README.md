@@ -56,7 +56,7 @@ cp .env.example .env.local
 
 ```env
 GITHUB_TOKEN=tu_token_privado
-GITHUB_OWNER=BrianY-14
+GITHUB_OWNER=BrianJY-14
 GITHUB_REPO=mininter-arquitectura-empresarial-new-version
 GITHUB_BRANCH=main
 ```

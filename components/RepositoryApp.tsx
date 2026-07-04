@@ -168,7 +168,7 @@ export default function RepositoryApp() {
           </div>
           <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-right">
             <p className="text-xs text-slate-500">Repositorio documental conectado</p>
-            <p className="text-sm font-bold text-slate-800">BrianY-14 / mininter-arquitectura-empresarial-new-version</p>
+            <p className="text-sm font-bold text-slate-800">BrianJY-14 / mininter-arquitectura-empresarial-new-version</p>
           </div>
         </div>
       </header>
